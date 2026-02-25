@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
-const ROUTES = require('../config/routes');
+import { ROUTES } from '../config/routes.js';
 
-class LoginPage {
+export default class LoginPage {
   constructor(page) {
     this.page = page;
   };
@@ -13,7 +13,9 @@ class LoginPage {
   async expectURL(path) {
     await expect(this.page).toHaveURL(path);
   };
+
+  async expectTitle(title) {
+    await expect(this.page).toHaveTitle(title);
+  };
   
 };
-
-module.exports = LoginPage;

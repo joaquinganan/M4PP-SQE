@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
-const ROUTES = require('../config/routes');
+import { ROUTES } from '../config/routes.js';
 
-class LandingPage {
+export default class LandingPage {
   constructor(page) {
     this.page = page;
   };
@@ -19,5 +19,3 @@ class LandingPage {
   };
 
 };
-
-module.exports = LandingPage;
