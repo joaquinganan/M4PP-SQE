@@ -1,6 +1,6 @@
 # Playwright Automation Suite
 
-End-to-end and API automated testing suite for **[Startup Name]** web application.
+End-to-end and API automated testing suite for **M4PP** web application.
 
 This repository demonstrates a scalable, maintainable Playwright framework designed to validate critical user workflows, interactive canvas behavior, and backend integrations.
 
