@@ -255,7 +255,7 @@ Example pipeline strategy:
 
 ## 👤 Author
 
-Created and maintained by **[Your Name]**  
+Created and maintained by **[Joaquin G.]**  
 QA Automation Engineer
 
 ---
