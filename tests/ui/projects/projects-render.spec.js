@@ -15,17 +15,9 @@ test.describe('Login - Password Page', { tag: ['@auth', '@regression'] }, () => 
     projectsPage = new ProjectsPage(page);
 
     await loginPage.goto();
-    await loginPage.expectURL('/login/password');
   });
 
     test('should list all available projects', async ({ page }) => {
-      await loginPage.expectTitle('M4PP');
-
-      // Filling out the form
-      await page.getByPlaceholder('tu@email.com').fill('joaquinganan95@gmail.com');
-      await page.getByPlaceholder('••••••••').fill('@zTop010V2');
-      await page.getByRole('button', { name: 'Entrar' }).click();
-      await page.waitForLoadState('networkidle');
       await projectsPage.expectURL('/projects');
 
       const projectsList = await page.locator('.bg-card span').allTextContents();

@@ -19,12 +19,6 @@ test.describe('Logout - Password Page', { tag: ['@auth', '@regression'] }, () =>
   });
 
     test('should logout correctly', async({page}) => {
-        await loginPage.expectTitle('M4PP');
-
-      // Filling out the form
-      await page.getByPlaceholder('tu@email.com').fill('joaquinganan95@gmail.com');
-      await page.getByPlaceholder('••••••••').fill('@zTop010V2');
-      await page.getByRole('button', { name: 'Entrar' }).click();
 
       await projectsPage.expectURL('/projects');
 

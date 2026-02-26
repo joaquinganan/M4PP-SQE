@@ -21,12 +21,19 @@ export default defineConfig({
   use: {
     baseURL: process.env.BASE_URL || 'https://m4pp.netlify.app',
     testIdAttribute: 'data-qa',
-    trace: 'on-first-retry',
+    video: 'retain-on-failure',
+    screenshot: 'only-on-failure',
+    trace: 'retain-on-failure'
   },
 
   projects: [
     {
-      name: 'chromium',
+      name: 'default',
+      use: { ...devices['Desktop Chrome'], storageState: 'storage/auth.json' },
+    },
+
+    {
+      name: 'public',
       use: { ...devices['Desktop Chrome'] },
     },
 
@@ -36,8 +43,8 @@ export default defineConfig({
     },
 
     {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      // name: 'webkit',
+      // use: { ...devices['Desktop Safari'] },
     },
 
     /* Test against mobile viewports. */
