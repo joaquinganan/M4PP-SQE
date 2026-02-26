@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { createUser } from '../../../utils/testDataFactory.js'
 import LoginPage from '../../../pages/LoginPage.js';
 import LandingPage from '../../../pages/LandingPage.js';
 import ProjectsPage from '../../../pages/ProjectsPage.js';
@@ -25,13 +26,15 @@ test.describe('Login - Password Page', { tag: ['@auth', '@regression'] }, () => 
       await page.getByPlaceholder('tu@email.com').fill('joaquinganan95@gmail.com');
       await page.getByPlaceholder('••••••••').fill('@zTop010V2');
       await page.getByRole('button', { name: 'Entrar' }).click();
-
+      await page.waitForLoadState('networkidle');
       await projectsPage.expectURL('/projects');
   
     });
 
     test('should send password reset link to email', async ({ page }) => {
-      await page.getByPlaceholder('tu@email.com').fill('test@gmail.com');
+      const user = createUser();
+      
+      await page.getByPlaceholder('tu@email.com').fill(user.email);
       await page.getByRole('button', { name: 'Restablecer.' }).click();
 
       await expect(
