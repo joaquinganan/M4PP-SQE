@@ -1,7 +1,7 @@
 export const ROUTES = {
   home: '/',
   dashboard: '/dashboard',
-  magicRegistration: '/login',
+  landingPage: '/login',
   login: '/login/password',
   projects: '/projects',
   settings: 'settings',

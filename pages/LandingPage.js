@@ -7,7 +7,7 @@ export default class LandingPage {
   };
 
   async goto() {
-    await this.page.goto(ROUTES.magicRegistration);
+    await this.page.goto(ROUTES.landingPage);
   };
 
   async expectURL(path) {

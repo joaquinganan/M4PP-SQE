@@ -27,25 +27,51 @@ export default defineConfig({
   },
 
   projects: [
-    {
-      name: 'default',
-      use: { ...devices['Desktop Chrome'], storageState: 'storage/auth.json' },
-    },
+  // ---------------- SETUP PROJECTS ----------------
+  {
+    name: 'setup',
+    testMatch: 'auth.setup.js',
+    use: { ...devices['Desktop Chrome'] },
+  },
 
-    {
-      name: 'public',
-      use: { ...devices['Desktop Chrome'] },
-    },
+  // -------------------- CHROMIUM --------------------
+  {
+    name: 'defaultChromium',
+    testIgnore: /(?:^|\/)(landing|login).*\.spec\.js$/,
+    use: { ...devices['Desktop Chrome'], storageState: 'storage/auth.json'},
+    dependencies: ['setup'],
+  },
+  {
+    name: 'publicChromium',
+    testMatch: /(?:^|\/)(landing|login).*\.spec\.js$/,
+    use: { ...devices['Desktop Chrome'] }
+  },
 
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
+  // -------------------- FIREFOX --------------------
+  {
+    name: 'defaultFirefox',
+    testIgnore: /(?:^|\/)(landing|login).*\.spec\.js$/,
+    use: { ...devices['Desktop Firefox'], storageState: 'storage/auth.json'},
+    dependencies: ['setup'],
+  },
+  {
+    name: 'publicFirefox',
+    testMatch: /(?:^|\/)(landing|login).*\.spec\.js$/,
+    use: { ...devices['Desktop Firefox'] }
+  },
 
-    {
-      // name: 'webkit',
-      // use: { ...devices['Desktop Safari'] },
-    },
+  // -------------------- WEBKIT --------------------
+  {
+    name: 'defaultWebkit',
+    testIgnore: /(?:^|\/)(landing|login).*\.spec\.js$/,
+    use: { ...devices['Desktop Safari'], storageState: 'storage/auth.json'},
+    dependencies: ['setup'],
+  },
+  {
+    name: 'publicWebkit',
+    testMatch: /(?:^|\/)(landing|login).*\.spec\.js$/,
+    use: { ...devices['Desktop Safari'] }
+  },
 
     /* Test against mobile viewports. */
     // {

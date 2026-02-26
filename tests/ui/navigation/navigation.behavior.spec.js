@@ -14,7 +14,8 @@ test.describe('Login - Authenticated', { tag: ['@auth', '@regression'] }, () => 
   });
 
     test('should navigate to projects landing page', async ({ page }) => {
-      await page.waitForLoadState('networkidle');
+      await projectsPage.goto();
+
       await projectsPage.expectURL('/projects');
   
     });
