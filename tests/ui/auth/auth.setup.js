@@ -13,8 +13,6 @@ setup('authenticate', async ({ page }) => {
 
         await page.getByPlaceholder('tu@email.com').fill('joaquinganan95@gmail.com');
         await page.getByPlaceholder('••••••••').fill('@zTop010V2');
-        console.log('COOKIES:', await page.context().cookies());
-        console.log('URL:', page.url());
         await page.getByRole('button', { name: 'Entrar' }).click();
 
         await projectsPage.expectURL('/projects');
